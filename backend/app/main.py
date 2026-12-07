@@ -1,5 +1,5 @@
-
 from fastapi import FastAPI
+from fastapi.middleware.cors import CORSMiddleware
 from app.config import settings
 
 app = FastAPI(
@@ -8,6 +8,14 @@ app = FastAPI(
     description="AI-powered Shopify customer assistant for Qiyafa."
 )
 
+app.add_middleware(
+    CORSMiddleware,
+    allow_origins=["http://localhost:3000"],
+    allow_origin_regex=r"https://.*\.azurestaticapps\.net",
+    allow_credentials=True,
+    allow_methods=["*"],
+    allow_headers=["*"],
+)
 
 @app.get("/")
 async def root():
@@ -15,7 +23,6 @@ async def root():
         "message": "Welcome to Qiyafa AI Assistant",
         "status": "running"
     }
-
 
 @app.get("/health")
 async def health_check():
