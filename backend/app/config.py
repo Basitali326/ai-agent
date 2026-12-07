@@ -1,4 +1,3 @@
-
 from pydantic_settings import BaseSettings, SettingsConfigDict
 
 
@@ -11,6 +10,11 @@ class Settings(BaseSettings):
     OPENAI_MODEL: str = ""
 
     DATABASE_URL: str = ""
+
+    JWT_SECRET: str = "change-this-to-a-long-random-secret"
+    SEED_OWNER_NAME: str = "Qiyafa Owner"
+    SEED_OWNER_EMAIL: str = ""
+    SEED_OWNER_PASSWORD: str = ""
 
     model_config = SettingsConfigDict(
         env_file=".env",
