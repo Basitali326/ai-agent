@@ -8,6 +8,10 @@ A standalone admin portal for managing several Shopify stores. It can:
 
 The backend is Node (Express + Prisma + SQLite) and the frontend is Next.js. There is only one role, super admin, and there is no signup.
 
+## Deploy
+
+See [DEPLOY.md](DEPLOY.md) to deploy on Vercel for free, with Neon Postgres and Vercel Blob.
+
 ## Run locally
 
 Requires Node 22 or newer.
@@ -29,7 +33,7 @@ npm run setup
 npm run dev
 ```
 
-`npm run setup` creates the SQLite database and seeds the admin. Open http://localhost:3000. The API runs on port 4000, and Next proxies `/api` to it.
+`npm run setup` creates the database tables in Neon Postgres (set `DATABASE_URL` and `DATABASE_URL_UNPOOLED` first) and seeds the admin. Open http://localhost:3000. The API runs on port 4000, and Next proxies `/api` to it.
 
 To change the admin password, edit `ADMIN_PASSWORD`, then run `npm run seed -w backend`. This also signs out every session.
 
