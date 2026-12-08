@@ -1,0 +1,12 @@
+node_modules
+.next
+dist
+.env
+.env.local
+backend/prisma/*.db
+backend/prisma/*.db-journal
+backend/uploads
+*.tsbuildinfo
+next-env.d.ts
+.vercel
+*.log
